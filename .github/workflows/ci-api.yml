@@ -17,11 +17,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
-          distribution: temurin
-          java-version: "21"
-          cache: maven
+            distribution: temurin
+            java-version: "21"
+            cache: maven
 
       - name: Run tests and package
-        run: ./mvnw test-compile package -B
+        run: |
+            chmod +x ./mvnw
+            ./mvnw test-compile package -B
