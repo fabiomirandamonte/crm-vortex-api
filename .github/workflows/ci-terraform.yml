@@ -1,0 +1,26 @@
+name: CI - Terraform
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - name: Terraform Format and Validate
+        working-directory: infra/aws-lab
+        run: |
+          terraform init -backend=false
+          terraform fmt -check
+          terraform validate
