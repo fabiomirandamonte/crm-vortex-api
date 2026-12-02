@@ -21,6 +21,5 @@ jobs:
           cache: maven
 
       - name: Run tests and package
-        run: |
-          chmod +x ./mvnw
-          ./mvnw test-compile package -B
+        run: mvn test-compile package -B
+          
